@@ -8,7 +8,7 @@ A full-stack **Mini Human Resource Management System (HRMS)** built to manage em
 
 - **Frontend (Vercel):** `https://your-frontend-url.vercel.app`
 - **Backend API (Render):** `https://hrm-backend-weld.vercel.app/`
-- **Walkthrough Video:** `https://your-video-link`
+- **Walkthrough Video:** `https://www.loom.com/share/0a1fcf8848d14ae9be8102423b928e31`
 
 ### Demo Login Credentials
 

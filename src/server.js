@@ -1,21 +1,20 @@
 require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
-const prisma = require('./src/config/prisma');
+const prisma = require('./config/prisma');
 
-const authRoutes = require('./src/routes/auth.routes');
-const dashboardRoutes = require('./src/routes/dashboard.routes');
-const employeeRoutes = require('./src/routes/employee.routes');
-const attendanceRoutes = require('./src/routes/attendance.routes');
-const leaveRoutes = require('./src/routes/leave.routes');
-const aiRoutes = require('./src/routes/ai.routes');
+const authRoutes = require('./routes/auth.routes');
+const dashboardRoutes = require('./routes/dashboard.routes');
+const employeeRoutes = require('./routes/employee.routes');
+const attendanceRoutes = require('./routes/attendance.routes');
+const leaveRoutes = require('./routes/leave.routes');
+// const aiRoutes = require('./routes/ai.routes');
 
 const app = express();
 
-// 1. CORS Setup (Localhost + Live Vercel Frontend dono ke liye)
 const allowedOrigins = [
   'http://localhost:3000',
-  process.env.FRONTEND_URL, // e.g., https://mini-hrms.vercel.app
+  process.env.FRONTEND_URL, 
 ].filter(Boolean);
 
 app.use(
@@ -53,7 +52,8 @@ app.use('/api/dashboard', dashboardRoutes);
 app.use('/api/employees', employeeRoutes);
 app.use('/api/attendance', attendanceRoutes);
 app.use('/api/leaves', leaveRoutes);
-app.use('/api/ai', aiRoutes);
+// app.use('/api/ai', aiRoutes);
+app.use('/api/seed', require('./routes/seed.routes'));
 
 app.use((req, res) => {
   res.status(404).json({ message: `Route not found: ${req.originalUrl}` });
@@ -65,7 +65,7 @@ app.use((err, req, res, next) => {
   res.status(500).json({ message: 'Internal Server Error', error: err.message });
 });
 
-const PORT = process.env.PORT || 5000;
+const PORT = process.env.PORT || 8000;
 const server = app.listen(PORT, () => {
   console.log(`Server running on http://localhost:${PORT}`);
 });
